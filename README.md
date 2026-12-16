@@ -1,50 +1,23 @@
-# study-group-db
 # Study Group Tracker
 
-Study Group Tracker is a database backend for managing university study groups. It tracks students, the courses they're enrolled in, the study groups formed for each course, and the sessions and attendance records for each group. The schema uses three junction tables to handle many-to-many relationships and is normalized to third normal form.
+A PostgreSQL database for managing university study groups: students, courses, study groups, sessions, and attendance.
 
-## Project Structure
+## Files
 
-- `study_group_tracker.sql`: the complete script with table creation (DDL), sample data (DML), and analytical queries
-- `study_group_tracker.dbml`: the database schema in DBML format
-- `erd.pdf`: a PDF export of the ERD canvas
-
-## Schema Overview
-
-| Table | Purpose |
-|---|---|
-| `students` | Student contact information |
-| `courses` | Course codes, names, and semesters |
-| `enrollments` | Junction table linking students to courses |
-| `study_groups` | Groups formed for a specific course |
-| `group_members` | Junction table linking students to study groups |
-| `sessions` | Meetings held by a study group |
-| `attendance` | Junction table recording each student's status at each session |
+- `study_group_tracker.sql`: table creation, sample data, and queries
+- `study_group_tracker.dbml`: schema in DBML format
+- `erd.pdf'
 
 ## How to Run
 
-1. Create a new database:
+1. Go to https://dbfiddle.uk
+2. Choose Postgres and version 16
+3. Click clear
+4. Paste the contents of `study_group_tracker.sql`
+5. Click run
 
-   ```sql
-   CREATE DATABASE study_group_tracker;
-   ```
+## Queries
 
-2. Connect to the new database.
-
-3. Run the full script:
-
-   ```bash
-   psql -U your_username -d study_group_tracker -f study_group_tracker.sql
-   ```
-
-   Or open `study_group_tracker.sql` in pgAdmin or DBeaver and execute it.
-
-4. Check that the tables were created:
-
-   ```sql
-   \dt
-   ```
-
-   You should see seven tables.
-
-5. Run any of the three analytical queries at the bottom of the script
+1. Attendance rate per student per group
+2. Enrolled students without a study group
+3. Course summary of groups, sessions, and absences
