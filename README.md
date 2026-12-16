@@ -6,7 +6,7 @@ A PostgreSQL database for managing university study groups: students, courses, s
 
 - `study_group_tracker.sql`: table creation, sample data, and queries
 - `study_group_tracker.dbml`: schema in DBML format
-- `erd.pdf'
+- `erd.pdf`: ERD diagram
 
 ## How to Run
 
